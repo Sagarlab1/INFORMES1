@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🧠 Cerebro Digital Empresarial - Consultoría Estratégica</title>
+  
+  <!-- CDN Externos -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  
+  <!-- Estilos -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Notificación flotante -->
+<div class="notification" id="notification"></div>
+
+<!-- Contenedor principal -->
+<div class="container">
+  
+  <!-- Header -->
+  <header>
+    <h1>🧠 CEREBRO DIGITAL EMPRESARIAL</h1>
+    <p>Consultoría Estratégica con IA · Metodología McKinsey/BCG · Análisis Predictivo</p>
+  </header>
+
+  <!-- Navegación -->
+  <nav>
+    <div class="active" data-tab="planes">💼 Planes</div>
+    <div data-tab="analisis">📋 Análisis</div>
+    <div data-tab="resultados">📊 Resultados</div>
+    <div data-tab="dashboard">🎯 Dashboard</div>
+  </nav>
+
+  <!-- TAB 1: PLANES -->
+  <section id="planes" class="active">
+    <h2 style="text-align:center; margin-bottom:35px; font-size:2.2em; font-weight:700">
+      Elige tu Nivel de Consultoría
+    </h2>
+    
+    <div class="plan-grid">
+      <!-- Plan Gratuito -->
+      <div class="plan" onclick="selectPlan('free', this)">
+        <span class="badge free">Gratis</span>
+        <h2>Consultoría Inicial</h2>
+        <p style="margin:18px 0; line-height:1.7">
+          Diagnóstico profesional estilo primera sesión McKinsey
+        </p>
+        <ul>
+          <li>Diagnóstico estratégico completo</li>
+          <li>Análisis de situación actual</li>
+          <li>4 Quick wins accionables</li>
+          <li>Estrategias en 3 horizontes temporales</li>
+          <li>Roadmap de 90 días</li>
+          <li>KPIs recomendados por iniciativa</li>
+          <li>Dashboard de métricas</li>
+          <li>Informe PDF ejecutivo</li>
+        </ul>
+        <button class="btn">Comenzar Diagnóstico Gratis</button>
+      </div>
+      
+      <!-- Plan Premium -->
+      <div class="plan premium" onclick="selectPlan('premium', this)">
+        <span class="badge premium">⭐ Premium</span>
+        <h2>Engagement Completo</h2>
+        <p style="margin:18px 0; line-height:1.7">
+          Proyecto completo de consultoría estratégica BCG/McKinsey
+        </p>
+        <ul>
+          <li>Todo lo del plan gratuito</li>
+          <li><strong>Executive Summary</strong> para C-suite</li>
+          <li><strong>Five Forces</strong> de Porter completo</li>
+          <li><strong>Matriz BCG</strong> de portfolio</li>
+          <li><strong>SWOT avanzado</strong> con estrategias cruzadas</li>
+          <li><strong>Benchmarking</strong> vs competencia</li>
+          <li><strong>3 escenarios financieros</strong> (conservador/base/optimista)</li>
+          <li><strong>Análisis de cadena de valor</strong></li>
+          <li><strong>Roadmap 18 meses</strong> con milestones</li>
+          <li><strong>Matriz impacto/esfuerzo</strong></li>
+          <li><strong>Plan de gestión de riesgos</strong></li>
+          <li><strong>Informe PDF premium</strong> (40+ páginas)</li>
+        </ul>
+        <button class="btn">Activar Premium - $97/mes</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: ANÁLISIS -->
+  <section id="analisis">
+    <div style="background:var(--grad); color:#fff; padding:30px; border-radius:var(--radius); margin-bottom:30px">
+      <h2 style="margin-bottom:12px; font-size:1.8em">🎯 Análisis Estratégico Profundo</h2>
+      <p id="planMessage" style="font-size:1.1em">Selecciona un plan para comenzar tu consultoría</p>
+    </div>
+
+    <!-- Formulario -->
+    <form id="analysisForm" onsubmit="event.preventDefault(); analizar()">
+      
+      <div class="question">
+        <label>🏢 Sector/Industria de tu empresa</label>
+        <input type="text" id="sector" 
+               placeholder="Ej: SaaS B2B, E-commerce retail, Manufactura, Servicios financieros..." 
+               required>
+        <p style="font-size:.9em; color:#666; margin-top:8px">💡 Sé específico para mejor análisis</p>
+      </div>
+
+      <div class="question">
+        <label>👥 Tamaño de tu empresa</label>
+        <select id="tamano" required>
+          <option value="">-- Selecciona una opción --</option>
+          <option value="startup">Startup (1-10 empleados)</option>
+          <option value="pequena">Pequeña empresa (11-50 empleados)</option>
+          <option value="mediana">Mediana empresa (51-250 empleados)</option>
+          <option value="grande">Gran empresa (250+ empleados)</option>
+        </select>
+      </div>
+
+      <div class="question">
+        <label>🎯 Objetivos estratégicos principales (máximo 3)</label>
+        <textarea id="objetivos" 
+                  placeholder="Ej: 
+• Aumentar ingresos recurrentes 50% en 12 meses
+• Reducir CAC (costo de adquisición) 30%
+• Expandir a mercado latinoamericano Q3 2024" 
+                  required></textarea>
+        <p style="font-size:.9em; color:#666; margin-top:8px">💡 Incluye métricas específicas</p>
+      </div>
+
+      <div class="question">
+        <label>😰 Desafíos y problemas actuales</label>
+        <textarea id="problemas" 
+                  placeholder="Ej:
+• Churn rate alto (8% mensual)
+• Dependencia de 3 clientes grandes (70% ingresos)
+• CAC elevado con LTV:CAC de solo 2:1" 
+                  required></textarea>
+        <p style="font-size:.9em; color:#666; margin-top:8px">💡 Datos cuantitativos mejoran el análisis</p>
+      </div>
+
+      <div class="question">
+        <label>🏆 ¿Quiénes son tus principales competidores?</label>
+        <input type="text" id="competidores" 
+               placeholder="Ej: Salesforce, HubSpot, Competidor Local XYZ..." 
+               required>
+      </div>
+
+      <div class="question">
+        <label>🎲 Apetito de riesgo / Estrategia deseada</label>
+        <div class="risk-options">
+          <div class="risk" onclick="selectRisk('conservador', this)">
+            <span class="risk-icon">🛡️</span>
+            <strong>Conservador</strong>
+            <p style="font-size:.9em; margin-top:8px">Estabilidad y crecimiento orgánico 10-20%/año</p>
+          </div>
+          <div class="risk" onclick="selectRisk('moderado', this)">
+            <span class="risk-icon">⚖️</span>
+            <strong>Moderado</strong>
+            <p style="font-size:.9em; margin-top:8px">Balance riesgo/innovación 30-50%/año</p>
+          </div>
+          <div class="risk" onclick="selectRisk('disruptivo', this)">
+            <span class="risk-icon">🚀</span>
+            <strong>Disruptivo</strong>
+            <p style="font-size:.9em; margin-top:8px">Transformación radical 100%+/año</p>
+          </div>
+        </div>
+        <input type="hidden" id="riesgo" required>
+      </div>
+
+      <div style="text-align:center; margin-top:35px">
+        <button type="submit" class="btn" style="font-size:1.25em; padding:20px 50px">
+          🧠 Generar Consultoría Estratégica
+        </button>
+      </div>
+    </form>
+
+    <!-- Loading -->
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <p id="loadingText">Analizando con frameworks McKinsey...</p>
+    </div>
+  </section>
+
+  <!-- TAB 3: RESULTADOS -->
+  <section id="resultados">
+    <div id="resultadosContent"></div>
+  </section>
+
+  <!-- TAB 4: DASHBOARD -->
+  <section id="dashboard">
+    <div style="text-align:center; margin-bottom:35px">
+      <h2 style="font-size:2.2em; color:var(--primary); font-weight:700">📊 Dashboard Ejecutivo</h2>
+      <p style="color:#666; font-size:1.1em">Métricas clave y proyecciones estratégicas</p>
+    </div>
+
+    <!-- KPIs -->
+    <div class="dashboard">
+      <div class="card">
+        <h3>📈 Potencial Crecimiento</h3>
+        <div class="kpi" id="growth">0%</div>
+        <p style="color:#999; font-size:.9em">Proyección 12 meses</p>
+      </div>
+      <div class="card">
+        <h3>🎯 Iniciativas Priorizadas</h3>
+        <div class="kpi" id="opps">0</div>
+        <p style="color:#999; font-size:.9em">Alto impacto identificadas</p>
+      </div>
+      <div class="card">
+        <h3>⏱️ Time to Impact</h3>
+        <div class="kpi" id="tiempo">0m</div>
+        <p style="color:#999; font-size:.9em">Primeros resultados</p>
+      </div>
+      <div class="card">
+        <h3>💰 ROI Proyectado</h3>
+        <div class="kpi" id="roi">0%</div>
+        <p style="color:#999; font-size:.9em">A 18 meses</p>
+      </div>
+    </div>
+
+    <!-- Gráfico -->
+    <div class="chart-box">
+      <h3>📈 Proyección de Crecimiento (6 meses)</h3>
+      <canvas id="chart"></canvas>
+    </div>
+
+    <!-- Acciones -->
+    <div class="action-bar">
+      <button class="btn" onclick="exportarPDF()" 
+              style="background:linear-gradient(135deg,#e74c3c,#c0392b); font-size:1.1em">
+        📄 Descargar Informe PDF
+      </button>
+      <button class="btn" onclick="cambiarTab('resultados')" 
+              style="background:linear-gradient(135deg,#2ecc71,#27ae60)">
+        📊 Ver Análisis Completo
+      </button>
+      <button class="btn" onclick="nuevoAnalisis()" 
+              style="background:linear-gradient(135deg,#95a5a6,#7f8c8d)">
+        🔄 Nueva Consultoría
+      </button>
+    </div>
+  </section>
+
+</div>
+
+<!-- Contenedor oculto para PDF -->
+<div class="pdf-content" id="pdfContent">
+  <div class="pdf-header">
+    <h1 style="color:var(--primary); margin-bottom:12px; font-size:2em">
+      🧠 INFORME DE CONSULTORÍA ESTRATÉGICA
+    </h1>
+    <p style="color:#666; font-size:1.15em; margin-bottom:8px">
+      <strong>Cerebro Digital Empresarial</strong>
+    </p>
+    <p style="color:#999; font-size:.95em" id="pdfDate"></p>
+  </div>
+  <div id="pdfBody"></div>
+</div>
+
+<!-- JavaScript -->
+<script src="script.js"></script>
+
+</body>
+</html>
